@@ -1,0 +1,101 @@
+:root {
+    --main-color: #32cd32; /* Lime Green */
+    --bg-color: #000;
+}
+
+body {
+    background-color: var(--bg-color);
+    color: var(--main-color);
+    font-family: 'VT323', monospace;
+    font-size: 1.2rem;
+    line-height: 1.4;
+    overflow: hidden;
+}
+
+/* CRT Scanlines Effect */
+body::before {
+    content: " ";
+    display: block;
+    position: absolute;
+    top: 0;
+    left: 0;
+    bottom: 0;
+    right: 0;
+    background: linear-gradient(rgba(18, 16, 16, 0) 50%, rgba(0, 0, 0, 0.25) 50%), linear-gradient(90deg, rgba(255, 0, 0, 0.06), rgba(0, 255, 0, 0.02), rgba(0, 0, 255, 0.06));
+    z-index: 2;
+    background-size: 100% 2px, 3px 100%;
+    pointer-events: none;
+}
+
+#console {
+    padding: 15px;
+    width: 100%;
+    height: 100vh;
+    box-sizing: border-box;
+    cursor: text;
+    overflow-y: auto;
+}
+
+#output {
+    white-space: pre-wrap; /* Allows text to wrap */
+    word-wrap: break-word;
+}
+
+.input-line {
+    display: flex;
+    align-items: center;
+}
+
+.prompt {
+    margin-right: 8px;
+}
+
+#command-input {
+    background-color: transparent;
+    border: none;
+    color: var(--main-color);
+    font-family: inherit;
+    font-size: inherit;
+    width: 100%;
+    outline: none;
+}
+
+#command-input::after {
+    content: "";
+    display: inline-block;
+    width: 10px;
+    height: 1.2rem;
+    background-color: var(--main-color);
+    animation: blink 1s step-end infinite;
+    margin-left: 5px;
+}
+
+@keyframes blink {
+    from, to { background-color: transparent }
+    50% { background-color: var(--main-color) }
+}
+
+a {
+    color: var(--main-color);
+    text-decoration: underline;
+}
+
+a:hover {
+    background-color: var(--main-color);
+    color: var(--bg-color);
+}
+
+/* Add this to the end of your style.css */
+.download-button {
+    display: inline-block;
+    border: 1px solid var(--main-color);
+    padding: 8px 15px;
+    margin-top: 10px;
+    text-decoration: none;
+    background-color: transparent;
+}
+
+.download-button:hover {
+    background-color: var(--main-color);
+    color: var(--bg-color);
+}
